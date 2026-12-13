@@ -1,0 +1,26 @@
+<idea-plugin>
+    <id>gilek.modular-monolith</id>
+    <name>Modular Monolith</name>
+    <vendor email="klak.maciej@gmail.com">Maciej Kłak</vendor>
+    <description><![CDATA[
+        <p><b>Modular Monolith</b> helps PHP projects follow modular monolith rules and displays the module of the currently edited file in an editor banner.</p>
+        <p>It highlights class imports that access another module's internal implementation, while allowing imports from Contracts and shared modules.</p>
+    ]]></description>
+    <idea-version since-build="263"/>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.jetbrains.php</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <editorNotificationProvider implementation="gilek.modularmonolith.ui.ModuleBannerProvider"/>
+        <toolWindow id="Modular Monolith"
+                    anchor="bottom"
+                    icon="AllIcons.Nodes.Module"
+                    factoryClass="gilek.modularmonolith.ui.ImportToolWindowFactory"/>
+        <localInspection language="PHP"
+                         shortName="ModularMonolithImport"
+                         displayName="Cross-module import violates Contracts"
+                         groupName="Modular Monolith"
+                         enabledByDefault="true"
+                         level="ERROR"
+                         implementationClass="gilek.modularmonolith.inspection.ImportBoundaryInspection"/>
+    </extensions>
+</idea-plugin>

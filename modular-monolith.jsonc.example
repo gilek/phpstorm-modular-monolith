@@ -1,0 +1,15 @@
+{
+  // Directory containing module folders
+  "root_dir": "src/Module",
+
+  // Contracts navigates here; <module> is replaced with the module folder name
+  "contract_dir": "src/Module/<module>/Public",
+
+  // Shared modules do not expose an API contract
+  "shared_modules": ["Shared"],
+
+  // Optional background colors; unspecified modules keep automatic colors
+  "colors": {
+    "Name": "#4A90D9",
+  }
+}
