@@ -7,11 +7,19 @@ The plugin displays a banner above the editor showing the current module's name.
 
 Each module is assigned a stable color based on its name. Custom colors can be configured in the project configuration. Text color is automatically adjusted to ensure readability.
 
+![Module banner with the module name and Contracts link](images/module-banner.png)
+
 ### Import validation
 Imports of classes that violate the rules are highlighted in red. The inspection message provides details about the violation.
 
+![Forbidden imports highlighted in red with a module boundary violation message](images/import-validation.png)
+
 ### Module errors panel
 The panel scans the configured module directories and displays all detected violations. Results are sorted by file path and line number. You can also export the list of violations to a TXT file.
+
+To open the panel, go to **View → Tool Windows → Modular Monolith**, then click **Refresh** to scan the modules.
+
+![Module errors panel listing import violations across modules](images/module-errors-panel.png)
 
 ## Configuration
 Create a `modular-monolith.jsonc` file in the root directory of your project.
