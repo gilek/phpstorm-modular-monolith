@@ -13,6 +13,9 @@ import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.openapi.vfs.VirtualFileManager;
 import com.intellij.openapi.vfs.newvfs.BulkFileListener;
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent;
+import com.intellij.openapi.wm.ToolWindow;
+import com.intellij.openapi.wm.ToolWindowId;
+import com.intellij.openapi.wm.ToolWindowManager;
 import com.intellij.ui.EditorNotificationProvider;
 import com.intellij.ui.EditorNotifications;
 import org.jetbrains.annotations.NotNull;
@@ -72,7 +75,14 @@ public final class ModuleBannerProvider implements EditorNotificationProvider, D
                     if (project.isDisposed() || !contract.isValid() || !contract.isDirectory()) {
                         return;
                     }
-                    ProjectView.getInstance(project).selectCB(null, contract, true);
+                    ToolWindow toolWindow = ToolWindowManager.getInstance(project).getToolWindow(ToolWindowId.PROJECT_VIEW);
+                    if (toolWindow != null) {
+                        toolWindow.activate(() -> {
+                            if (!project.isDisposed() && contract.isValid() && contract.isDirectory()) {
+                                ProjectView.getInstance(project).selectCB(null, contract, true);
+                            }
+                        });
+                    }
                 });
             } else if (contractPath != null) {
                 panel.setToolTipText("Contracts not found: " + contractPath);
