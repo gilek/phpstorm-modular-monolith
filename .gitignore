@@ -2,3 +2,12 @@ build/
 .gradle/
 .intellijPlatform/
 .idea/
+
+# Local signing credentials and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+chain.crt

@@ -1,12 +1,21 @@
 <idea-plugin>
     <id>gilek.modular-monolith</id>
     <name>Modular Monolith</name>
-    <vendor email="klak.maciej@gmail.com">Maciej Kłak</vendor>
+    <vendor email="klak.maciej@gmail.com" url="https://github.com/gilek/phpstorm-modular-monolith">Maciej Kłak</vendor>
     <description><![CDATA[
         <p><b>Modular Monolith</b> helps PHP projects follow modular monolith rules and displays the module of the currently edited file in an editor banner.</p>
         <p>It highlights class imports that access another module's internal implementation, while allowing imports from Contracts and shared modules.</p>
+        <ul>
+            <li>A banner that changes its background color based on the current module and provides a convenient shortcut to the module's Contracts.</li>
+            <li>PHP inspections for imports that violate module boundaries.</li>
+            <li>A tool window to scan modules and export violations to a text file.</li>
+        </ul>
+        <p>Create a <code>modular-monolith.jsonc</code> file in the project root to enable the plugin.
+        See the <a href="https://github.com/gilek/phpstorm-modular-monolith#configuration">configuration guide</a> for an example.</p>
     ]]></description>
-    <idea-version since-build="263"/>
+    <change-notes><![CDATA[
+        <p>Beta release with module banners, cross-module import validation, and a module errors panel with text export.</p>
+    ]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.jetbrains.php</depends>
     <extensions defaultExtensionNs="com.intellij">

@@ -21,6 +21,16 @@ To open the panel, go to **View → Tool Windows → Modular Monolith**, then cl
 
 ![Module errors panel listing import violations across modules](images/module-errors-panel.png)
 
+## Building and publishing
+
+Requires JDK 25. The build downloads PhpStorm 2026.3 by default and targets PhpStorm 2026.3.
+
+```sh
+./gradlew test buildPlugin verifyPlugin
+```
+
+The plugin ZIP is generated in `build/distributions/`. To build against an installed IDE, pass `-PlocalIdePath=/Applications/PhpStorm.app`.
+
 ## Configuration
 Create a `modular-monolith.jsonc` file in the root directory of your project.
 

@@ -15,7 +15,12 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        local(providers.gradleProperty("localIdePath").orElse("/Applications/PhpStorm.app").get())
+        val localIdePath = providers.gradleProperty("localIdePath")
+        if (localIdePath.isPresent) {
+            local(localIdePath.get())
+        } else {
+            phpstorm(providers.gradleProperty("platformVersion"))
+        }
         bundledPlugin("com.jetbrains.php")
     }
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
@@ -33,7 +38,31 @@ intellijPlatform {
     pluginConfiguration {
         version = providers.gradleProperty("pluginVersion")
         ideaVersion {
-            sinceBuild = "263"
+            sinceBuild = providers.gradleProperty("pluginSinceBuild")
+            untilBuild = providers.gradleProperty("pluginUntilBuild")
+        }
+    }
+    signing {
+        certificateChain = providers.environmentVariable("INTELLIJ_CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("INTELLIJ_PRIVATE_KEY")
+        password = providers.environmentVariable("INTELLIJ_PRIVATE_KEY_PASSWORD")
+    }
+    publishing {
+        token = providers.environmentVariable("INTELLIJ_PUBLISH_TOKEN")
+        channels = providers.gradleProperty("pluginChannel").map { listOf(it) }.orElse(
+            providers.gradleProperty("pluginVersion").map {
+                listOf(if ('-' in it) "beta" else "default")
+            }
+        )
+    }
+    pluginVerification {
+        ides {
+            val verificationIdePath = providers.gradleProperty("verificationIdePath")
+            if (verificationIdePath.isPresent) {
+                local(verificationIdePath.get())
+            } else {
+                recommended()
+            }
         }
     }
 }
@@ -46,4 +75,8 @@ tasks.withType<JavaCompile>().configureEach {
 tasks.test {
     useJUnitPlatform()
     maxHeapSize = "1g"
+}
+
+tasks.verifyPluginSignature {
+    inputArchiveFile.set(tasks.signPlugin.flatMap { it.signedArchiveFile })
 }
